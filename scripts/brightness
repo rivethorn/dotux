@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+NOTIFY_ID=1002
+ACTION="${1:-}"
+
+case "$ACTION" in
+  up)
+    brightnessctl -e4 -n2 set 5+ >/dev/null
+    ;;
+  down)
+    brightnessctl -e4 -n2 set 5- >/dev/null
+    ;;
+  *)
+    echo "usage: brightness {up|down}" >&2
+    exit 1
+    ;;
+esac
+
+info="$(brightnessctl -m)"
+# fields: name,class,current,percent,max
+pct="$(echo "$info" | cut -d, -f4 | tr -d '%')"
+
+notify-send -r "$NOTIFY_ID" -t 1500 -h int:value:"$pct" -i display-brightness "Brightness" "${pct}%"

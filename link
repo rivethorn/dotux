@@ -19,6 +19,8 @@ ln -s "$here/kitty" ~/.config/kitty
 ln -s "$here/nvim" ~/.config/nvim
 ln -s "$here/scripts/get-touchpad-device" ~/.local/bin/get-touchpad-device
 ln -s "$here/scripts/toggle-touchpad" ~/.local/bin/toggle-touchpad
+ln -s "$here/scripts/volume" ~/.local/bin/volume
+ln -s "$here/scripts/brightness" ~/.local/bin/brightness
 ln -s "$here/scripts/waybar-runner.py" ~/.local/bin/waybar-runner.py
 ln -s "$here/walls" ~/.config/walls
 ln -s "$here/waybar" ~/.config/waybar

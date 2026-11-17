@@ -21,7 +21,7 @@ return {
             enable_inlay_hints_implicit_return = true,
             enable_inlay_hints_optional_result = true,
           },
-          cmd = { "/usr/bin/ols" }, -- if needed
+          cmd = { "ols" }, -- if needed
           init_options = {
             -- Example collections (adjust to your setup)
             -- collections = {
