@@ -2,8 +2,12 @@
     "reload_style_on_change": true,
     "layer": "top",
     "position": "top",
-    "spacing": 6,
+    "spacing": 3,
     "height": 26,
+    "margin-top": 6,
+    "margin-right": 6,
+    "margin-left": 6,
+    "margin-bottom": 0,
     "modules-left": [
         "hyprland/workspaces",
         "custom/separator",
@@ -17,13 +21,13 @@
         "tray",
         "custom/separator",
         "hyprland/language",
-        "custom/separator",
-        "bluetooth",
+        // "custom/separator",
+        // "bluetooth",
         "custom/separator",
         "network",
         "custom/separator",
-        "backlight",
-        "custom/separator",
+        // "backlight",
+        // "custom/separator",
         "pulseaudio",
         "custom/separator",
         "cpu",
@@ -33,7 +37,7 @@
         "battery"
     ],
     "custom/separator": {
-        "format": "|",
+        "format": "!",
         "tooltip": false
     },
     "backlight": {
@@ -50,7 +54,7 @@
         "max-length": 60
     },
     "hyprland/language": {
-        "format": " {}",
+        "format": "keys {}",
         "format-en": "EN",
         "format-fa": "FA",
         "keyboard-name": "at-translated-set-2-keyboard"
@@ -59,7 +63,6 @@
         "on-click": "activate",
         "format": "{icon}",
         "format-icons": {
-            "default": "",
             "1": "1",
             "2": "2",
             "3": "3",
@@ -70,92 +73,51 @@
             "8": "8",
             "9": "9",
             "10": "0",
-            "active": "󱓻"
-        },
-        "persistent-workspaces": {
-            "1": [],
-            "2": [],
-            "3": [],
-            "4": [],
-            "5": []
         },
         "on-scroll-up": "hyprctl dispatch workspace e-1",
         "on-scroll-down": "hyprctl dispatch workspace e+1"
     },
     "custom/mediaplayer": {
         "exec": "python ~/.config/waybar/mediaplayer.py",
-        "format": "| {}",
+        "format": "! {}",
         "return-type": "json",
         "on-click": "playerctl play-pause",
         "max-length": 35
     },
     "cpu": {
         "interval": 2,
-        "format": "󰍛 {usage}%",
+        "format": "cpu {usage}%",
         "on-click": "kitty btop"
     },
     "memory": {
         "interval": 2,
-        "format": " {used:0.1f} GB",
+        "format": "ram {used:0.1f} GB",
         "tooltip-format": "RAM: {used:0.1f} / {total:0.1f} GB ({percentage}%)"
     },
     "clock": {
-        "format": "{:L%A %Y-%m-%d %H:%M}",
+        "format": "{:L%A %Y-%m-%d %H:%M:%S}",
         "format-alt": "{:L%d %B W%V %Y}",
+        "interval": 1,
         "tooltip": false
     },
     "network": {
-        "format-icons": [
-            "󰤯",
-            "󰤟",
-            "󰤢",
-            "󰤥",
-            "󰤨"
-        ],
         "format": "{essid}",
-        "format-wifi": "{icon} {essid}",
-        "format-ethernet": "󰀂 ",
-        "format-disconnected": "󰤮 ",
+        "format-wifi": "wifi {essid}",
+        "format-ethernet": "eth",
+        "format-disconnected": "no net",
         "tooltip-format-wifi": "{essid} ({frequency} GHz)",
         "tooltip-format-ethernet": "Connected",
         "tooltip-format-disconnected": "Disconnected",
         "interval": 3,
         "spacing": 0,
-        // "on-click": "nm-connection-editor",
-        "on-click": "kitty impala"
+        "on-click": "nm-connection-editor",
+        // "on-click": "kitty impala"
     },
     "battery": {
-        "format": "{capacity}% {icon}",
-        "format-discharging": "{icon}",
-        "format-charging": "{icon}",
+        "format": "bat {capacity}%",
+        "format-discharging": "bat {capacity}%",
+        "format-charging": "bat ch {capacity}%",
         "format-plugged": "",
-        "format-icons": {
-            "charging": [
-                "󰢜",
-                "󰂆",
-                "󰂇",
-                "󰂈",
-                "󰢝",
-                "󰂉",
-                "󰢞",
-                "󰂊",
-                "󰂋",
-                "󰂅"
-            ],
-            "default": [
-                "󰁺",
-                "󰁻",
-                "󰁼",
-                "󰁽",
-                "󰁾",
-                "󰁿",
-                "󰂀",
-                "󰂁",
-                "󰂂",
-                "󰁹"
-            ]
-        },
-        "format-full": "󰂅",
         "tooltip-format-discharging": "{power:>1.0f}W↓ {capacity}%",
         "tooltip-format-charging": "{power:>1.0f}W↑ {capacity}%",
         "interval": 5,
@@ -175,12 +137,12 @@
         "on-click": "kitty bluetui"
     },
     "pulseaudio": {
-        "format": "{icon} {volume}%",
+        "format": "vol {volume}%",
         "on-click": "pavucontrol",
         "on-click-right": "pamixer -t",
         "tooltip-format": "Playing at {volume}%",
         "scroll-step": 5,
-        "format-muted": " ",
+        "format-muted": "mute",
         "format-icons": {
             "headphone": "",
             "headset": "",
@@ -193,7 +155,7 @@
         }
     },
     "tray": {
-        "icon-size": 16,
-        "spacing": 10
+        "icon-size": 14,
+        "spacing": 6
     }
 }

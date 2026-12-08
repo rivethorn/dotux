@@ -19,7 +19,7 @@ return {
       vim.g.gruvbox_material_enable_italic = false
       vim.g.gruvbox_material_enable_bold = false
       vim.g.gruvbox_material_background = "hard"
-      -- vim.g.gruvbox_material_foreground = "mix"
+      vim.g.gruvbox_material_foreground = "mix"
       vim.g.gruvbox_material_transparent_background = 1
       vim.g.gruvbox_material_disable_italic_comment = 1
     end,
@@ -176,31 +176,31 @@ return {
   "AlessandroYorba/Alduin",
 
   {
-    "LazyVim/LazyVim",
+    "everviolet/nvim",
+    name = "evergarden",
+    priority = 1000, -- Colorscheme plugin is loaded first before any other plugins
     opts = {
-      colorscheme = "desert",
+      theme = {
+        variant = "winter", -- 'winter'|'fall'|'spring'|'summer'
+        accent = "green",
+      },
+      editor = {
+        transparent_background = false,
+        float = {
+          color = "mantle",
+          solid_border = false,
+        },
+        completion = {
+          color = "surface0",
+        },
+      },
     },
   },
 
   {
-    "code-2026-theme/nvim",
-    -- enabled = false,
-    name = "code-2026",
-    lazy = false,
-    priority = 1000,
+    "LazyVim/LazyVim",
     opts = {
-      background = "dark", -- 'dark' | 'light' | 'auto' | 'sync'
-      transparent = false, -- clear the editor background
-      styles = {
-        comments = { italic = false },
-        builtins = { italic = false },
-        types = { bold = true },
-        headings = { bold = true },
-      },
+      colorscheme = "gruvbox-material",
     },
-    config = function(_, opts)
-      require("code-2026").setup(opts)
-      vim.cmd.colorscheme("dark-2026")
-    end,
   },
 }

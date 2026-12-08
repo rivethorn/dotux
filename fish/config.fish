@@ -1,5 +1,5 @@
 set fish_greeting ""
-
+fzf --fish | source
 function fish_mode_prompt
 end
 

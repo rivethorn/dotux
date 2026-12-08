@@ -1,15 +1,15 @@
 hl.config({
 	general = {
-		gaps_in = 5,
-		gaps_out = 10,
-		border_size = 3,
+		gaps_in = 3,
+		gaps_out = 6,
+		border_size = 1,
 
 		layout = "dwindle",
 
 		allow_tearing = true,
 
 		col = {
-			active_border = "rgba(c48282dd)",
+			active_border = "rgba(D0889Bee)",
 			inactive_border = "rgba(606079bb)",
 		},
 	},
@@ -25,12 +25,13 @@ hl.config({
 	decoration = {
 		dim_inactive = true,
 		dim_strength = 0.2,
-		active_opacity = 0.94,
+		-- active_opacity = 0.94,
         inactive_opacity = 0.9,
         blur = {
             passes = 2,
             noise = 0.2,
         },
+		rounding = 8,
 	},
 
 	misc = {
