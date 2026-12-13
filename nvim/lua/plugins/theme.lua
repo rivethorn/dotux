@@ -166,9 +166,9 @@ return {
     opts = {
       italic = {
         strings = false,
-        comments = false,
-        operators = false,
-        folds = false,
+        -- comments = false,
+        -- operators = false,
+        -- folds = false,
       },
     },
   },
@@ -200,7 +200,7 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "gruvbox-material",
+      colorscheme = "gruber-darker",
     },
   },
 }

@@ -1,5 +1,13 @@
-@define-color foreground #d4be98;
-@define-color background #101010;
+@define-color foreground #e4e4e4;
+@define-color background #181818;
+@define-color muted #565f73;
+@define-color surface #282828;
+@define-color red #f43841;
+@define-color green #73d936;
+@define-color yellow #ffdd33;
+@define-color blue #96a6c8;
+@define-color magenta #9e95c7;
+@define-color cyan #95a99f;
 
 * {
   /* background-color: @background; */
@@ -21,7 +29,7 @@ window#waybar {
 
 window#waybar > box {
   background-color: @background;
-  border: 1px dashed #7c6f64;
+  border: 1px solid @muted;
   border-radius: 8px;
   background-clip: padding-box;
 }
@@ -40,10 +48,17 @@ window#waybar > box {
   margin: 0 1.5px;
   min-width: 9px;
   color: @foreground;
+  border-radius: 5px;
+}
+
+#workspaces button:hover {
+  background-color: @surface;
 }
 
 #workspaces button.active {
-  color: #ff7037;
+  color: #181818;
+  background-color: @yellow;
+  font-weight: 700;
 }
 
 #workspaces button.empty {
@@ -51,11 +66,49 @@ window#waybar > box {
 }
 
 #workspaces button.empty.active {
-  opacity: 0.60;
+  opacity: 1;
 }
 
 #custom-separator {
-  opacity: 0.5;
+  color: @magenta;
+  opacity: 0.7;
+}
+
+#clock {
+  color: @yellow;
+  margin-left: 8.75px;
+}
+
+#custom-mediaplayer {
+  color: @cyan;
+}
+
+#network {
+  color: @green;
+}
+
+#pulseaudio {
+  color: @yellow;
+}
+
+#cpu {
+  color: @blue;
+}
+
+#memory {
+  color: @magenta;
+}
+
+#battery {
+  color: @cyan;
+}
+
+#battery.warning {
+  color: @yellow;
+}
+
+#battery.critical {
+  color: @red;
 }
 
 #cpu,
@@ -91,10 +144,6 @@ tooltip {
   font-size: 10px;
 }
 
-#clock {
-  margin-left: 8.75px;
-}
-
 .hidden {
   opacity: 0;
 }
@@ -110,12 +159,12 @@ tooltip {
 }
 
 #custom-screenrecording-indicator.active {
-  color: #a55555;
+  color: @red;
 }
 
 #custom-idle-indicator.active,
 #custom-notification-silencing-indicator.active {
-  color: #a55555;
+  color: @red;
 }
 
 #custom-voxtype {
@@ -124,5 +173,5 @@ tooltip {
 }
 
 #custom-voxtype.recording {
-  color: #a55555;
+  color: @red;
 }
