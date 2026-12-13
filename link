@@ -11,6 +11,7 @@ mv ~/.config/waybar ~/.config/waybar.bak
 mv ~/.config/cliamp ~/.config/cliamp.bak
 
 mkdir -p ~/.local/bin
+mkdir -p ~/.local/share/vicinae/themes/
 
 ln -s "$here/bash/.bashrc" ~/.bashrc
 ln -s "$here/bash/.inputrc" ~/.inputrc
@@ -27,3 +28,4 @@ ln -s "$here/walls" ~/.config/walls
 ln -s "$here/waybar" ~/.config/waybar
 ln -s "$here/cliamp" ~/.config/cliamp
 ln -s "$here/starship.toml" ~/.config/starship.toml
+ln -s "$here/vicinae/gruber-darker.toml" ~/.local/share/vicinae/themes/gruber-darker.toml
