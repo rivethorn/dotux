@@ -1,32 +1,71 @@
 #!/usr/bin/env bash
+###############################################################################
+# link — symlink this dotfiles repo into place (idempotent)
+#
+# Existing regular files/directories are moved aside to <path>.bak (or
+# <path>.<timestamp>.bak if that already exists). Existing symlinks are
+# replaced. Safe to run over and over.
+###############################################################################
+set -euo pipefail
 
-here="$(pwd)"
+DOTUX_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+HOME_DIR="${HOME:-/root}"
+STAMP="$(date +%Y%m%d-%H%M%S)"
 
-mv ~/.bashrc ~/.bashrc.bak
-mv ~/.inputrc ~/.inputrc.bak
-mv ~/.config/hypr ~/.config/hypr.bak
-mv ~/.config/kitty ~/.config/kitty.bak
-mv ~/.config/nvim ~/.config/nvim.bak
-mv ~/.config/waybar ~/.config/waybar.bak
-mv ~/.config/cliamp ~/.config/cliamp.bak
+backup_and_link() {
+  local src="$1" dst="$2" target bak
+  mkdir -p "$(dirname "$dst")"
 
-mkdir -p ~/.local/bin
-mkdir -p ~/.local/share/vicinae/themes/
+  if [[ -L "$dst" ]]; then
+    target="$(readlink -f "$dst" 2>/dev/null || true)"
+    if [[ "$target" == "$(readlink -f "$src")" ]]; then
+      printf 'ok   %s\n' "$dst"
+      return 0
+    fi
+    rm -f "$dst"
+  elif [[ -e "$dst" ]]; then
+    bak="$dst.bak"
+    if [[ -e "$bak" || -L "$bak" ]]; then
+      bak="$dst.$STAMP.bak"
+    fi
+    mv "$dst" "$bak"
+    printf 'bak  %s -> %s\n' "$dst" "$bak"
+  fi
 
-ln -s "$here/bash/.bashrc" ~/.bashrc
-ln -s "$here/bash/.inputrc" ~/.inputrc
-ln -s "$here/hypr" ~/.config/hypr
-ln -s "$here/kitty" ~/.config/kitty
-ln -s "$here/nvim" ~/.config/nvim
-ln -s "$here/scripts/get-touchpad-device" ~/.local/bin/get-touchpad-device
-ln -s "$here/scripts/toggle-touchpad" ~/.local/bin/toggle-touchpad
-ln -s "$here/scripts/toggle-transparency" ~/.local/bin/toggle-transparency
-ln -s "$here/scripts/volume" ~/.local/bin/volume
-ln -s "$here/scripts/brightness" ~/.local/bin/brightness
-ln -s "$here/scripts/waybar-runner.py" ~/.local/bin/waybar-runner.py
-ln -s "$here/walls" ~/.config/walls
-ln -s "$here/waybar" ~/.config/waybar
-ln -s "$here/cliamp" ~/.config/cliamp
-ln -s "$here/starship.toml" ~/.config/starship.toml
-ln -s "$here/vicinae/gruber-darker.toml" ~/.local/share/vicinae/themes/gruber-darker.toml
-ln -s "$here/vicinae/bark.toml" ~/.local/share/vicinae/themes/bark.toml
+  ln -s "$src" "$dst"
+  printf 'link %s -> %s\n' "$dst" "$src"
+}
+
+# ---------------------------------------------------------------------------
+# configs
+# ---------------------------------------------------------------------------
+backup_and_link "$DOTUX_DIR/cliamp"                   "$HOME_DIR/.config/cliamp"
+backup_and_link "$DOTUX_DIR/fish"                     "$HOME_DIR/.config/fish"
+backup_and_link "$DOTUX_DIR/git/.gitconfig"           "$HOME_DIR/.gitconfig"
+backup_and_link "$DOTUX_DIR/hypr"                     "$HOME_DIR/.config/hypr"
+backup_and_link "$DOTUX_DIR/kitty"                    "$HOME_DIR/.config/kitty"
+backup_and_link "$DOTUX_DIR/mako"                     "$HOME_DIR/.config/mako"
+backup_and_link "$DOTUX_DIR/nvim"                     "$HOME_DIR/.config/nvim"
+backup_and_link "$DOTUX_DIR/starship.toml"            "$HOME_DIR/.config/starship.toml"
+backup_and_link "$DOTUX_DIR/walls"                    "$HOME_DIR/.config/walls"
+backup_and_link "$DOTUX_DIR/waybar"                   "$HOME_DIR/.config/waybar"
+backup_and_link "$DOTUX_DIR/xdg/user-dirs.dirs"       "$HOME_DIR/.config/user-dirs.dirs"
+backup_and_link "$DOTUX_DIR/xdg/user-dirs.locale"     "$HOME_DIR/.config/user-dirs.locale"
+
+# ---------------------------------------------------------------------------
+# scripts -> ~/.local/bin
+# ---------------------------------------------------------------------------
+mkdir -p "$HOME_DIR/.local/bin"
+for script in brightness get-touchpad-device screenshot toggle-touchpad \
+              toggle-transparency volume waybar-runner.py; do
+  backup_and_link "$DOTUX_DIR/scripts/$script" "$HOME_DIR/.local/bin/$script"
+done
+
+# ---------------------------------------------------------------------------
+# vicinae themes
+# ---------------------------------------------------------------------------
+mkdir -p "$HOME_DIR/.local/share/vicinae/themes"
+backup_and_link "$DOTUX_DIR/vicinae/gruber-darker.toml" \
+                "$HOME_DIR/.local/share/vicinae/themes/gruber-darker.toml"
+backup_and_link "$DOTUX_DIR/vicinae/bark.toml" \
+                "$HOME_DIR/.local/share/vicinae/themes/bark.toml"
