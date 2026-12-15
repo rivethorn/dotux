@@ -91,3 +91,6 @@ set -gx VCPKG_ROOT ~/vcpkg
 # bun
 set --export BUN_INSTALL "$HOME/.bun"
 set --export PATH $BUN_INSTALL/bin $PATH
+
+# local tools (opencode etc.)
+fish_add_path ~/.opencode/bin
