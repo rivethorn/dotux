@@ -29,3 +29,4 @@ ln -s "$here/waybar" ~/.config/waybar
 ln -s "$here/cliamp" ~/.config/cliamp
 ln -s "$here/starship.toml" ~/.config/starship.toml
 ln -s "$here/vicinae/gruber-darker.toml" ~/.local/share/vicinae/themes/gruber-darker.toml
+ln -s "$here/vicinae/bark.toml" ~/.local/share/vicinae/themes/bark.toml

@@ -9,8 +9,8 @@ hl.config({
 		allow_tearing = true,
 
 		col = {
-			active_border = "rgba(D0889Bee)",
-			inactive_border = "rgba(606079bb)",
+			active_border = "rgba(ba8bafee)",
+			inactive_border = "rgba(505050bb)",
 		},
 	},
 
@@ -25,10 +25,10 @@ hl.config({
 	decoration = {
 		dim_inactive = true,
 		dim_strength = 0.2,
-		active_opacity = 0.9,
+		-- active_opacity = 0.95,
         inactive_opacity = 0.85,
         blur = {
-			enabled = false,
+			-- enabled = false,
             passes = 2,
             noise = 0.2,
         },
