@@ -46,22 +46,19 @@ hl.config({
 })
 
 --------------------------------------------------------------------------------
--- Animation Curves (famous "Smooth" set — mylinuxforwork dotfiles)
+-- Animation Curves (fast, non-bouncy)
 --------------------------------------------------------------------------------
-hl.curve("overshot", { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.05} } })
-hl.curve("easeOutExpo", { type = "bezier", points = { {0.16, 1}, {0.3, 1} } })
-hl.curve("easeOutBack", { type = "bezier", points = { {0.34, 1.56}, {0.64, 1} } })
-hl.curve("easeInBack", { type = "bezier", points = { {0.36, 0}, {0.66, -0.56} } })
-hl.curve("easeInOutBack", { type = "bezier", points = { {0.68, -0.6}, {0.32, 1.6} } })
+hl.curve("linear", { type = "bezier", points = { {0, 0}, {1, 1} } })
+hl.curve("easeOut", { type = "bezier", points = { {0.25, 0.1}, {0.25, 1} } })
 
 --------------------------------------------------------------------------------
--- Animation Rules
+-- Animation Rules (speed = deciseconds, 100ms each; default bezier = no bounce)
 --------------------------------------------------------------------------------
-hl.animation({ leaf = "windows", enabled = true, speed = 3, bezier = "overshot", style = "slide" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 100, bezier = "easeOutExpo" })
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 7, bezier = "easeOutBack" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 6, bezier = "easeInOutBack", style = "slide" })
-hl.animation({ leaf = "border", enabled = true, speed = 5, bezier = "default" })
-hl.animation({ leaf = "fade", enabled = true, speed = 5, bezier = "easeOutBack" })
-hl.animation({ leaf = "fadeDim", enabled = true, speed = 5, bezier = "easeOutBack" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 10, bezier = "easeOutExpo" })
+hl.animation({ leaf = "windows", enabled = true, speed = 2, bezier = "default", style = "slide" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 5, bezier = "default" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 2, bezier = "default" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, bezier = "default", style = "slide" })
+hl.animation({ leaf = "border", enabled = true, speed = 3, bezier = "default" })
+hl.animation({ leaf = "fade", enabled = true, speed = 3, bezier = "default" })
+hl.animation({ leaf = "fadeDim", enabled = true, speed = 3, bezier = "default" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "default" })
