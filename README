@@ -1,1 +1,125 @@
-My Dotfiles on GNU/Linux
+dotux
+=====
+
+My personal dotfiles and Arch Linux setup.
+
+Reference machine: ASUS TUF F17 (FX707ZC) — Intel Alder Lake iGPU +
+NVIDIA RTX 3050 Mobile, btrfs root, systemd-boot, Hyprland desktop.
+Everything here is tuned for that laptop, but the configs are plain files
+and the installer is easy to trim.
+
+Layout
+------
+
+```
+cliamp/       cliamp terminal music player
+fish/         fish shell: config, functions, completions
+git/          .gitconfig
+hypr/         Hyprland (Lua config), hyprlock, hyprshade
+kitty/        kitty terminal + color themes
+mako/         notification daemon
+nvim/         Neovim / LazyVim
+scripts/      helper scripts linked into ~/.local/bin
+vicinae/      vicinae launcher themes
+walls/        wallpapers
+waybar/       status bar
+xdg/          XDG user directories
+starship.toml
+install.sh    full system installer
+link          symlink the dotfiles into $HOME
+```
+
+Install
+-------
+
+Needs Arch Linux, a normal user with sudo and an internet connection.
+
+```sh
+git clone https://github.com/rivethorn/dotux ~/git/dotux
+cd ~/git/dotux
+./install.sh
+```
+
+Useful flags:
+
+```sh
+./install.sh              # everything (asks before AUR packages)
+./install.sh --yes        # everything, no questions
+./install.sh --aur        # AUR packages + ly only, then exit
+./install.sh --only cli   # one package category (repeatable)
+./install.sh --list       # show categories and their packages
+./install.sh --dry-run    # print what would happen, change nothing
+```
+
+Other flags: `--no-aur`, `--no-update`, `--no-services`, `--no-link`,
+`--no-linutil`, `--no-reboot`. See `./install.sh --help`.
+
+What install.sh does
+--------------------
+
+1. Updates the system (`pacman -Syu`, skip with `--no-update`).
+2. Bootstraps `yay-bin` from the AUR if no AUR helper is present.
+3. Installs packages by category:
+
+   `base` `gpu` `desktop` `audio` `bluetooth` `media` `fonts`
+   `cli` `dev` `editors` `apps` `ai` `aur`
+
+   Official-repo packages go through pacman, AUR packages through yay.
+   Failed batches are retried package by package and summarized at the end.
+4. Configures the system:
+   - NetworkManager, bluetooth, power-profiles-daemon, fstrim
+   - NVIDIA suspend/resume hooks
+   - snapper timers (when snapper configs exist)
+   - zram (`ram/2`, zstd) when not configured yet
+   - reflector (Iran mirrors, https, fastest first) + paccache timer
+   - ly display manager on tty2
+   - rootless docker (subuid/subgid + user socket)
+   - hyprshade schedule timer
+5. Links the dotfiles with `./link`.
+6. Sets fish as the login shell and updates fisher plugins.
+7. Installs the complete Rust toolchain with rustup
+   (`stable`, profile complete, rust-analyzer/rust-src/rustfmt/clippy).
+8. Runs linutil (CTT Linux Utility) as the final step, then offers a reboot.
+
+The log is written to `~/.local/state/dotux/install.log`.
+
+`link` is idempotent: existing files are moved to `<path>.bak` (or a
+timestamped `.bak` if that already exists), existing symlinks are replaced,
+and re-running it just prints `ok` for everything already in place.
+
+Manual steps
+------------
+
+These are not automated on purpose:
+
+- GitHub + SSH:
+
+  ```sh
+  gh auth login
+  ssh-keygen -t ed25519 -C "$USER@$(hostname)"
+  gh ssh-key add ~/.ssh/id_ed25519.pub --title "$(hostname)"
+  ssh -T git@github.com
+  ```
+
+- Odin:
+
+  ```sh
+  git clone https://github.com/odin-lang/Odin ~/work/Odin
+  ( cd ~/work/Odin && ./build_odin.sh release )
+  ln -sf ~/work/Odin/odin ~/.local/bin/odin
+  ```
+
+- ghelper: manual `/opt/ghelper` install (no AUR package).
+- opencode: official installer (`~/.opencode`).
+- bun global tools (`cline`, `scriptc`): `bun add -g ...`.
+- snapper: on a fresh btrfs install create the configs first
+  (`sudo snapper -c root create-config /`), then re-run `install.sh`.
+- nvim bootstraps LazyVim on its first launch by itself.
+
+Notes
+-----
+
+- Rootless docker is used on the reference machine (`docker-rootless-extras`).
+- Persian fonts come from the AUR meta package `persian-fonts`.
+- No secrets live in this repo; keys and tokens stay in `~/.ssh`, `~/.gnupg`
+  and the respective app configs.
