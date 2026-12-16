@@ -24,6 +24,7 @@ vicinae/      vicinae launcher themes + extension manifest
 walls/        wallpapers
 waybar/       status bar
 xdg/          XDG user directories
+zed/          Zed editor settings, keymap + Bark theme
 starship.toml
 install.sh    full system installer
 link          symlink the dotfiles into $HOME

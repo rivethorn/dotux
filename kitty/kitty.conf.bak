@@ -3,7 +3,7 @@
 # italic_font auto
 # bold_italic_font auto
 enable_audio_bell no
-font_size 15
+font_size 14
 window_padding_width 2
 cursor_trail 1
 confirm_os_window_close 0
@@ -16,7 +16,7 @@ mouse_hide_wait -3.0
 tab_bar_style powerline
 # tab_powerline_style round
 
-include gruvbox-mat-hard.conf
+# include gruvbox-mat-hard.conf
 # include colors.conf
 # include compline.conf
 include bark.conf
@@ -40,8 +40,8 @@ modify_font cell_height 1px
 force_ltr yes
 
 # BEGIN_KITTY_FONTS
-font_family      family='Ioskeley Mono Term' style='Medium Semi-Condensed'
-bold_font        family='Ioskeley Mono Term' style='Bold Semi-Condensed'
-italic_font      family='Ioskeley Mono Term' style='Medium Semi-Condensed Italic'
-bold_italic_font family='Ioskeley Mono Term' style='Bold Semi-Condensed Italic'
+font_family      family="CaskaydiaCove Nerd Font"
+bold_font        family='CaskaydiaCove Nerd Font' style=Bold
+italic_font      auto
+bold_italic_font family='CaskaydiaCove Nerd Font' style='Bold Italic'
 # END_KITTY_FONTS

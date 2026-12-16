@@ -1,0 +1,81 @@
+// Zed keymap mirroring my Neovim/LazyVim setup (leader = space).
+// Contexts follow Zed's vim mode; user bindings override the defaults.
+[
+  // -------------------------------------------------------------------------
+  // insert mode: jk to escape (like nvim)
+  // -------------------------------------------------------------------------
+  {
+    "context": "vim_mode == insert && !menu",
+    "bindings": {
+      "j k": "vim::NormalBefore"
+    }
+  },
+
+  // -------------------------------------------------------------------------
+  // normal mode: leader (space) groups
+  // -------------------------------------------------------------------------
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      // files / search (<leader>f)
+      "space f f": "file_finder::Toggle",
+      "space f g": "pane::DeploySearch",
+      "space f b": "tab_switcher::Toggle",
+      "space f t": "terminal_panel::ToggleFocus",
+
+      // explorer (<leader>e)
+      "space e": "project_panel::ToggleFocus",
+      "space shift-e": "project_panel::ToggleFocus",
+
+      // git (<leader>g / <leader>l g)
+      "space g g": "git_panel::ToggleFocus",
+      "space l g": "git_panel::ToggleFocus",
+
+      // diagnostics (<leader>x)
+      "space x x": "diagnostics::Deploy",
+
+      // code (<leader>c)
+      "space c a": "editor::ToggleCodeActions",
+      "space c r": "editor::Rename",
+      "space c f": "editor::Format",
+
+      // buffers (<leader>b)
+      "space b d": ["pane::CloseActiveItem", { "close_pinned": false }],
+      "space b o": ["pane::CloseOtherItems", { "close_pinned": false }],
+
+      // search (<leader>s)
+      "space s g": "pane::DeploySearch",
+      "space s s": "project_symbols::Toggle",
+      "space /": "pane::DeploySearch",
+
+      // windows (<leader>w)
+      "space w h": "workspace::ActivatePaneLeft",
+      "space w j": "workspace::ActivatePaneDown",
+      "space w k": "workspace::ActivatePaneUp",
+      "space w l": "workspace::ActivatePaneRight",
+      "space w v": "pane::SplitRight",
+      "space w s": "pane::SplitDown",
+      "space w q": ["pane::CloseActiveItem", { "close_pinned": false }],
+
+      // quit all buffers/panes (<leader>q q)
+      "space q q": "workspace::CloseAllItemsAndPanes",
+
+      // LazyVim uses H/L to move between buffers
+      "shift-h": "pane::ActivatePreviousItem",
+      "shift-l": "pane::ActivateNextItem"
+    }
+  },
+
+  // -------------------------------------------------------------------------
+  // comment line/selection (<leader>l c, like the nvim Commentary map)
+  // -------------------------------------------------------------------------
+  {
+    "context": "(vim_mode == normal || vim_mode == visual) && !menu",
+    "bindings": {
+      "space l c": "editor::ToggleComments"
+    }
+  }
+
+  // Not portable from nvim: <leader>mr (make it rain), <leader>ci (Krust),
+  // <leader>ur (RTL toggle). Zed has no equivalent.
+]
