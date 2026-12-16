@@ -22,6 +22,8 @@
 #       --no-aur      skip AUR packages in a full run
 #       --only CAT    restrict to a package category (can repeat)
 #       --list        list categories/packages and exit
+#       --check-extensions  compare installed vicinae extensions with the
+#                             manifest (install them from the store first)
 #       --dry-run     do not run commands that change the system
 #       --no-update   skip the initial `pacman -Syu`
 #       --no-services skip service/system configuration
@@ -49,6 +51,7 @@ DO_LINK=1
 DO_LINUTIL=1
 PROMPT_REBOOT=1
 LIST_ONLY=0
+CHECK_EXTENSIONS=0
 DRY_RUN=0
 ONLY=()
 
@@ -63,6 +66,7 @@ while [[ $# -gt 0 ]]; do
     --no-aur)     SKIP_AUR=1 ;;
     --only)       shift; ONLY+=("${1:-}") ;;
     --list)       LIST_ONLY=1 ;;
+    --check-extensions) CHECK_EXTENSIONS=1 ;;
     --dry-run)    DRY_RUN=1 ;;
     --no-update)  DO_UPDATE=0 ;;
     --no-services) DO_SERVICES=0 ;;
@@ -646,8 +650,25 @@ setup_rust() {
   ok "Rust toolchain ready: $(rustup toolchain list | head -n1)"
 }
 
-setup_xdg_dirs() {
-  info "creating XDG user directories"
+check_vicinae_extensions() {
+  local manifest="$DOTUX_DIR/vicinae/extensions.txt"
+  local ext_dir="$HOME/.local/share/vicinae/extensions"
+  [[ -f "$manifest" ]] || return 0
+  local id
+  local -a want=() missing=()
+  mapfile -t want < <(grep -vE '^[[:space:]]*(#|$)' "$manifest")
+  for id in "${want[@]}"; do
+    [[ -d "$ext_dir/$id" ]] || missing+=("$id")
+  done
+  if (( ${#missing[@]} )); then
+    warn "vicinae extensions missing (${#missing[@]}) — install them from the in-app store:"
+    printf '  %s\n' "${missing[@]}" | tee -a "$LOG_FILE"
+  else
+    ok "all vicinae extensions present"
+  fi
+}
+
+setup_xdg_dirs() {  info "creating XDG user directories"
   local dirs_file="$HOME/.config/user-dirs.dirs" var dir
   local -A seen=()
   if [[ ! -f "$dirs_file" ]]; then
@@ -750,6 +771,11 @@ prompt_reboot() {
 main() {
   if (( LIST_ONLY )); then
     list_packages
+    exit 0
+  fi
+
+  if (( CHECK_EXTENSIONS )); then
+    check_vicinae_extensions
     exit 0
   fi
 

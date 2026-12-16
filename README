@@ -20,7 +20,7 @@ kitty/        kitty terminal + color themes
 mako/         notification daemon
 nvim/         Neovim / LazyVim
 scripts/      helper scripts linked into ~/.local/bin
-vicinae/      vicinae launcher themes
+vicinae/      vicinae launcher themes + extension manifest
 walls/        wallpapers
 waybar/       status bar
 xdg/          XDG user directories
@@ -53,6 +53,13 @@ Useful flags:
 
 Other flags: `--no-aur`, `--no-update`, `--no-services`, `--no-link`,
 `--no-linutil`, `--no-reboot`. See `./install.sh --help`.
+
+After a reboot (with the desktop running and the Vicinae extensions
+reinstalled from the in-app store), compare them against the manifest with:
+
+```sh
+./install.sh --check-extensions
+```
 
 What install.sh does
 --------------------
