@@ -1,0 +1,103 @@
+# Cendre colorscheme theme for Vicinae.
+# Derived from the Cendre palette (nvim/colors, https://github.com/Aejkatappaja/cendre).
+
+[meta]
+name = "Cendre"
+description = "Cendre palette"
+variant = "dark"
+inherits = "vicinae-dark"
+
+[colors.core]
+accent = "#ea9875"
+accent_foreground = "#171311"
+background = "#171311"
+foreground = "#e6d5c2"
+secondary_background = "#201b19"
+border = "#5a504c"
+
+[colors.main_window]
+border = "#5a504c"
+footer = { background = "colors.core.secondary_background" }
+
+[colors.settings_window]
+border = "#5a504c"
+
+[colors.accents]
+blue = "#58bdff"
+green = "#99af6b"
+magenta = "#9480ba"
+orange = "#ea9875"
+red = "#d25780"
+yellow = "#fcba81"
+cyan = "#20c9cb"
+purple = "#a692cd"
+
+# Optional syntax colors; omitted values derive from the theme's accents.
+[colors.syntax]
+keyword = "#d1766e"
+control_flow = "#d1766e"
+function = "#fcba81"
+type = "#4e89a2"
+string = "#99af6b"
+number = "#99af6b"
+constant = "#e6d5c2"
+attribute = "#ea9875"
+preprocessor = "#d1766e"
+special = "#ea9875"
+error = "#d25780"
+comment = "#73665b"
+heading = "#ea9875"
+emphasis = "#fcba81"
+link = "#4e89a2"
+link_target = "#58bdff"
+inline_code = "#e6d5c2"
+marker = "#fcba81"
+
+# For now, shortcuts cannot have their own dedicated background
+[colors.shortcut]
+border = "colors.core.border"
+
+[colors.text]
+default = "colors.core.foreground"
+muted = "#a09384"
+danger = "#d25780"
+success = "#43b16a"
+placeholder = "#73665b"
+selection = { background = "#fcba81", foreground = "#171311" }
+
+[colors.text.links]
+default = "#4e89a2"
+visited = "#9480ba"
+
+[colors.input]
+border = "#5a504c"
+border_focus = "#ea9875"
+border_error = "#d25780"
+
+[colors.button.primary]
+background = "#201b19"
+foreground = "#e6d5c2"
+hover = { background = "#362f2c" }
+focus = { outline = "colors.core.accent" }
+
+[colors.list.item.hover]
+foreground = "#e6d5c2"
+secondary_foreground = "#a09384"
+
+[colors.list.item.selection]
+background = "#201b19"
+foreground = "#e6d5c2"
+secondary_background = "#201b19"
+secondary_foreground = "#a09384"
+
+[colors.grid.item]
+background = "#201b19"
+hover = { outline = "#ea9875" }
+selection = { outline = "#ea9875" }
+
+[colors.scrollbars]
+background = "#362f2c"
+
+[colors.loading]
+bar = "#ea9875"
+spinner = "#e6d5c2"

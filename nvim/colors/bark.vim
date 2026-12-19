@@ -1512,3 +1512,26 @@ highlight! link vim9MethodNameError vimFunctionError
 highlight! link vim9Public vimCommand
 highlight! link vim9Static vimCommand
 highlight! link vim9Vim9Script vimCommand
+
+" --- tree-sitter captures used by the Odin query (after/queries/odin) ------
+" Zed colors these through its theme's syntax map; nvim has no defaults for
+" most of them, so pin them to the Bark palette here.
+highlight @preproc              guifg=#f7ca88
+highlight @keyword.type         guifg=#ba8baf
+highlight @keyword.modifier     guifg=#ba8baf
+highlight @keyword.storage      guifg=#ba8baf
+highlight @keyword.import       guifg=#ba8baf
+highlight @keyword.conditional  guifg=#ba8baf
+highlight @keyword.repeat       guifg=#ba8baf
+highlight @keyword.operator     guifg=#ba8baf
+highlight @keyword.directive    guifg=#f7ca88
+highlight @variable.member      guifg=#d0d0d0
+highlight @property             guifg=#d0d0d0
+highlight @variant              guifg=#ba8baf
+highlight @enum                 guifg=#f7ca88
+highlight @constructor          guifg=#f7ca88
+highlight @variable.special     guifg=#ab4642
+highlight @function.macro       guifg=#ab4642
+highlight @function.builtin     guifg=#7cafc2
+highlight @constant.builtin     guifg=#dc9656
+highlight @error                guifg=#ab4642

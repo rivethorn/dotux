@@ -54,6 +54,7 @@ backup_and_link "$DOTUX_DIR/xdg/user-dirs.locale"     "$HOME_DIR/.config/user-di
 backup_and_link "$DOTUX_DIR/zed/settings.json"        "$HOME_DIR/.config/zed/settings.json"
 backup_and_link "$DOTUX_DIR/zed/keymap.json"          "$HOME_DIR/.config/zed/keymap.json"
 backup_and_link "$DOTUX_DIR/zed/themes/bark.json"     "$HOME_DIR/.config/zed/themes/bark.json"
+backup_and_link "$DOTUX_DIR/zed/themes/cendre.json"    "$HOME_DIR/.config/zed/themes/cendre.json"
 
 # ---------------------------------------------------------------------------
 # scripts -> ~/.local/bin
@@ -72,3 +73,5 @@ backup_and_link "$DOTUX_DIR/vicinae/gruber-darker.toml" \
                 "$HOME_DIR/.local/share/vicinae/themes/gruber-darker.toml"
 backup_and_link "$DOTUX_DIR/vicinae/bark.toml" \
                 "$HOME_DIR/.local/share/vicinae/themes/bark.toml"
+backup_and_link "$DOTUX_DIR/vicinae/cendre.toml" \
+                "$HOME_DIR/.local/share/vicinae/themes/cendre.toml"
