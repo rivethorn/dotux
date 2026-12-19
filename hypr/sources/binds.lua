@@ -20,6 +20,7 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(runner .. " vicinae://launch/clipboar
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(runner .. " vicinae://launch/power"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("sh -c waybar-runner.py"))
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("sh -c toggle-touchpad"))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("sh -c toggle-aspect-ratio"))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("screenshot"))
 

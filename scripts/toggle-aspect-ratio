@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+STATE_FILE="$HOME/.local/state/touchpad-ar"
+
+enable() {
+	hyprctl eval 'hl.monitor({ output = "eDP-1", mode = "1920x1080@144", position = "0x0", scale = 1, reserved_area = { top = 0, bottom = 0, left = 240, right = 240 } })' >/dev/null
+	mkdir -p "$(dirname "$STATE_FILE")"
+	printf "recorfing ratio" >"$STATE_FILE"
+	notify-send "4:3 Enabled"
+}
+
+disable() {
+	hyprctl eval 'hl.monitor({ output = "eDP-1", mode = "1920x1080@144", position = "0x0", scale = 1, reserved_area = { top = 0, bottom = 0, left = 0, right = 0 } })' >/dev/null
+	rm -f "$STATE_FILE"
+	notify-send "16:9 Enabled"
+}
+
+if [ -f "$STATE_FILE" ]; then
+	disable
+else
+	enable
+fi

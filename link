@@ -61,7 +61,7 @@ backup_and_link "$DOTUX_DIR/zed/themes/cendre.json"    "$HOME_DIR/.config/zed/th
 # ---------------------------------------------------------------------------
 mkdir -p "$HOME_DIR/.local/bin"
 for script in brightness get-touchpad-device screenshot toggle-touchpad \
-              toggle-transparency volume waybar-runner.py; do
+              toggle-transparency toggle-aspect-ratio volume waybar-runner.py; do
   backup_and_link "$DOTUX_DIR/scripts/$script" "$HOME_DIR/.local/bin/$script"
 done
 
