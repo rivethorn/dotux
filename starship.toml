@@ -4,19 +4,19 @@ continuation_prompt = "[.](bright-black) "
 
 add_newline = false
 
-# Tokyo Night Dark
+# Bark
 [username]
 show_always = true
-style_user = "bold #7aa2f7"
-style_root = "bold #f7768e"
-format = "[$user](bold #7aa2f7) "
+style_user = "bold #7cafc2"
+style_root = "bold #ab4642"
+format = "[$user](bold #7cafc2) "
 
 [git_commit]
-style = "bold #bb9af7"
+style = "bold #ba8baf"
 tag_symbol = " tag "
 
 [git_status]
-style = "bold #e0af68"
+style = "bold #f7ca88"
 conflicted = "="
 ahead = ">"
 behind = "<"
@@ -53,7 +53,7 @@ symbol = "C++ "
 symbol = "cobol "
 
 [conda]
-style = "bold #7aa2f7"
+style = "bold #7cafc2"
 symbol = "conda "
 
 [container]
@@ -79,7 +79,7 @@ format = "via [$symbol($version )(target $tfm )]($style)"
 symbol = ".NET "
 
 [directory]
-style = "bold #e0af68"
+style = "bold #f7ca88"
 read_only = " ro"
 
 [docker_context]
@@ -108,7 +108,7 @@ truncation_symbol = "..."
 symbol = "gcp "
 
 [git_branch]
-style = "bold #7aa2f7"
+style = "bold #7cafc2"
 symbol = "git "
 truncation_symbol = "..."
 
@@ -138,7 +138,7 @@ symbol = "hg "
 truncation_symbol = "..."
 
 [hostname]
-style = "bold #bb9af7"
+style = "bold #ba8baf"
 ssh_symbol = "ssh "
 
 [java]
