@@ -127,17 +127,17 @@ These are not automated on purpose:
 Theming
 -------
 
-The active aesthetic is **Tokyo Night Dark** — the Tokyo Night "night" palette
-with a darker background (`#131420` vs stock `#1a1b26`) for more contrast.
-Only minimal adjustments were made: deeper bg, everything else is stock Tokyo
-Night.
+The active aesthetic is **Tokyo Night** — the stock Tokyo Night "night"
+palette, taken straight from `kitty/current-theme.conf`. That file is the
+single source of truth for colors; everything else mirrors it.
 
-- `kitty/tokyo-night-dark.conf` — terminal theme (included by `kitty.conf`)
-- `nvim/colors/tokyo-night-dark.lua` — Neovim colorscheme
+- `kitty/current-theme.conf` — terminal theme (included by `kitty.conf`)
+- `nvim/lua/plugins/theme.lua` — LazyVim colorscheme set to `tokyonight`
 - `waybar/style.css`, `mako/config`, `starship.toml`, `fish/functions/fish_prompt.fish` — matching Tokyo Night colors
+- `fish/conf.d/theme-colors.fish` — fish prompt color variables mirroring `kitty/current-theme.conf`
 - `hypr/sources/aesthetics.lua` — tokyo-night blue active borders
 - `hypr/hyprlock.conf` — rainy neon city wallpaper + tokyo-night lock-screen colors
-- `vicinae/tokyo-night-dark.toml` and `cliamp/themes/tokyo-night-dark.toml` — launcher / music themes
+- `cliamp/config.toml` — set to match (theme file follows kitty)
 - `walls/` — wallpapers; `1920x1080_omarchy_rainy-neon-city-reflections__01-rainy-neon-city-reflections.jpg` is the cyberpunk desktop pick
 
 Font suggestion

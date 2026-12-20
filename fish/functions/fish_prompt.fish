@@ -56,10 +56,10 @@ function fish_prompt
         end
     end
 
-    set -l blue (set_color 7aa2f7)
-    set -l yellow (set_color e0af68)
-    set -l red (set_color f7768e)
-    set -l magenta (set_color bb9af7)
+    set -l blue (set_color $theme_blue)
+    set -l yellow (set_color $theme_yellow)
+    set -l red (set_color $theme_red)
+    set -l magenta (set_color $theme_magenta)
     set -l normal (set_color --reset)
 
     set -l arrow_color "$blue"
