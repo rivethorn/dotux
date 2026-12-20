@@ -3,22 +3,22 @@
     "theme": {
         "mode": "system",
         "light": "Gruvbox Light",
-        "dark": "Cendre",
+        "dark": "Tokyo Night Dark"
     },
     "ui_font_size": 15,
-    "buffer_font_family": "Hasklug Nerd Font",
+    "buffer_font_family": "JetBrainsMono Nerd Font",
     "buffer_font_size": 16,
     "buffer_font_weight": 500,
     "buffer_line_height": "comfortable",
     "vim_mode": true,
     "relative_line_numbers": "enabled",
     "scrollbar": {
-        "show": "auto",
+        "show": "auto"
     },
     "diagnostics": {
         "inline": {
-            "enabled": true,
-        },
+            "enabled": true
+        }
     },
     "format_on_save": "off",
     "tab_size": 4,
@@ -28,19 +28,19 @@
     "gutter": {
         "line_numbers": true,
         "folds": true,
-        "min_line_number_digits": 3,
+        "min_line_number_digits": 3
     },
     "git": {
         "git_gutter": "tracked_files",
         "inline_blame": {
-            "enabled": true,
-        },
+            "enabled": true
+        }
     },
     "inlay_hints": {
         "enabled": true,
         "show_type_hints": true,
         "show_parameter_hints": true,
-        "show_other_hints": true,
+        "show_other_hints": true
     },
     "terminal": {
         "font_family": "Hasklug Nerd Font",
@@ -48,31 +48,31 @@
         "line_height": "comfortable",
         "cursor_shape": "bar",
         "shell": {
-            "program": "/usr/bin/fish",
-        },
+            "program": "/usr/bin/fish"
+        }
     },
     "languages": {
         "Go": {
-            "hard_tabs": true,
+            "hard_tabs": true
         },
         "Odin": {
             "hard_tabs": true
         },
         "V": {
-            "language_servers": ["v"],
-        },
+            "language_servers": ["v"]
+        }
     },
     "lsp": {
         "v": {
             "binary": {
                 "path": "/home/rivethorn/.local/bin/vls",
-                "arguments": [],
-            },
-        },
+                "arguments": []
+            }
+        }
     },
     "telemetry": {
         "diagnostics": false,
         "metrics": false,
-        "anthropic_retention": false,
-    },
+        "anthropic_retention": false
+    }
 }
