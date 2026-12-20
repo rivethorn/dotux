@@ -19,7 +19,7 @@ tab_bar_style powerline
 # include gruvbox-mat-hard.conf
 # include colors.conf
 # include compline.conf
-include bark.conf
+# include tokyo-night-dark.conf
 # include gruber.conf
 
 # term xterm-256color
@@ -31,8 +31,8 @@ modify_font cell_height 1px
 
 
 # BEGIN_KITTY_THEME
-# Gruvbox Dark Hard
-# include current-theme.conf
+# Tokyo Night
+include current-theme.conf
 # END_KITTY_THEME
 # include themes/code-2026.conf
 # include guttenbergovitz.conf
@@ -40,8 +40,8 @@ modify_font cell_height 1px
 force_ltr yes
 
 # BEGIN_KITTY_FONTS
-font_family      family="CaskaydiaCove Nerd Font"
-bold_font        family='CaskaydiaCove Nerd Font' style=Bold
-italic_font      auto
-bold_italic_font family='CaskaydiaCove Nerd Font' style='Bold Italic'
+font_family      family='Hasklug Nerd Font Mono' style=Medium
+bold_font        family='Hasklug Nerd Font Mono' style=Bold
+italic_font      family='Hasklug Nerd Font Mono' style='Medium Italic'
+bold_italic_font family='Hasklug Nerd Font Mono' style='Bold Italic'
 # END_KITTY_FONTS
