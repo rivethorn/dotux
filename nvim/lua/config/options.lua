@@ -9,3 +9,4 @@ vim.opt.softtabstop = 4 -- Number of spaces that a <Tab> counts for while perfor
 vim.opt.expandtab = false
 -- vim.o.colorcolumn = "80"
 vim.g.autoformat = false
+vim.opt.guicursor = "n-v-c-sm:block-blinkon0,i-ci-ve:ver25-blinkon0,r-cr-o:hor20-blinkon0"
