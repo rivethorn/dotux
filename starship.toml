@@ -2,27 +2,27 @@
 
 continuation_prompt = "[.](bright-black) "
 
-# 80s cyberpunk · warm neon tones
-success_symbol = "[%](bold #ff6b35)"
-error_symbol = "[x](bold #ff5252)"
-vimcmd_symbol = "[<](bold #ff6b35)"
-vimcmd_visual_symbol = "[<](bold #ffb300)"
-vimcmd_replace_symbol = "[<](bold #e08cff)"
-vimcmd_replace_one_symbol = "[<](bold #e08cff)"
+# Tokyo Night Dark
+success_symbol = "[%](bold #7aa2f7)"
+error_symbol = "[x](bold #f7768e)"
+vimcmd_symbol = "[<](bold #7aa2f7)"
+vimcmd_visual_symbol = "[<](bold #e0af68)"
+vimcmd_replace_symbol = "[<](bold #bb9af7)"
+vimcmd_replace_one_symbol = "[<](bold #bb9af7)"
 
-# 80s cyberpunk · warm neon tones
+# Tokyo Night Dark
 [username]
 show_always = true
-style_user = "bold #ff4d94"
-style_root = "bold #ff5252"
-format = "[$user](bold #ff4d94) "
+style_user = "bold #7aa2f7"
+style_root = "bold #f7768e"
+format = "[$user](bold #7aa2f7) "
 
 [git_commit]
-style = "bold #ff9aa2"
+style = "bold #bb9af7"
 tag_symbol = " tag "
 
 [git_status]
-style = "bold #ffb300"
+style = "bold #e0af68"
 conflicted = "="
 ahead = ">"
 behind = "<"
@@ -59,7 +59,7 @@ symbol = "C++ "
 symbol = "cobol "
 
 [conda]
-style = "bold #ff4d94"
+style = "bold #7aa2f7"
 symbol = "conda "
 
 [container]
@@ -85,7 +85,7 @@ format = "via [$symbol($version )(target $tfm )]($style)"
 symbol = ".NET "
 
 [directory]
-style = "bold #e8b84c"
+style = "bold #e0af68"
 read_only = " ro"
 
 [docker_context]
@@ -114,7 +114,7 @@ truncation_symbol = "..."
 symbol = "gcp "
 
 [git_branch]
-style = "bold #ff4d94"
+style = "bold #7aa2f7"
 symbol = "git "
 truncation_symbol = "..."
 
@@ -144,7 +144,7 @@ symbol = "hg "
 truncation_symbol = "..."
 
 [hostname]
-style = "bold #e08cff"
+style = "bold #bb9af7"
 ssh_symbol = "ssh "
 
 [java]

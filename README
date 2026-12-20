@@ -127,17 +127,27 @@ These are not automated on purpose:
 Theming
 -------
 
-The active aesthetic is **Neon Sunset** — an 80s cyberpunk palette in warm
-tones (sunset orange, neon pink, amber, warm red, orchid) on a deep warm
-near-black background. No deep blues or purples.
+The active aesthetic is **Tokyo Night Dark** — the Tokyo Night "night" palette
+with a darker background (`#131420` vs stock `#1a1b26`) for more contrast.
+Only minimal adjustments were made: deeper bg, everything else is stock Tokyo
+Night.
 
-- `kitty/neon-sunset.conf` — terminal theme (included by `kitty.conf`)
-- `nvim/colors/neon-sunset.lua` — Neovim colorscheme
-- `waybar/style.css`, `mako/config`, `starship.toml`, `fish/functions/fish_prompt.fish` — matching warm neon colors
-- `hypr/sources/aesthetics.lua` — neon orange active borders
-- `hypr/hyprlock.conf` — rainy neon city wallpaper + warm lock-screen colors
-- `vicinae/neon-sunset.toml` and `cliamp/themes/neon-sunset.toml` — launcher / music themes
+- `kitty/tokyo-night-dark.conf` — terminal theme (included by `kitty.conf`)
+- `nvim/colors/tokyo-night-dark.lua` — Neovim colorscheme
+- `waybar/style.css`, `mako/config`, `starship.toml`, `fish/functions/fish_prompt.fish` — matching Tokyo Night colors
+- `hypr/sources/aesthetics.lua` — tokyo-night blue active borders
+- `hypr/hyprlock.conf` — rainy neon city wallpaper + tokyo-night lock-screen colors
+- `vicinae/tokyo-night-dark.toml` and `cliamp/themes/tokyo-night-dark.toml` — launcher / music themes
 - `walls/` — wallpapers; `1920x1080_omarchy_rainy-neon-city-reflections__01-rainy-neon-city-reflections.jpg` is the cyberpunk desktop pick
+
+Font suggestion
+---------------
+
+For a crisp, cyberpunk-friendly look that pairs well with Tokyo Night, use a
+Nerd Font monospace such as **JetBrains Mono Nerd Font** (already referenced in
+the lock screen) or **Hasklug Nerd Font** (already used by waybar/kitty/zed).
+Both are legible at small sizes and include the icons used by the prompt and
+bar.
 
 All previous themes were kept untouched; nothing was deleted.
 

@@ -200,7 +200,7 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "neon-sunset",
+      colorscheme = "tokyo-night-dark",
     },
   },
 }

@@ -1,0 +1,101 @@
+# Tokyo Night Dark theme for Vicinae.
+# Tokyo Night "night" with a darker background for more contrast.
+
+[meta]
+name = "Tokyo Night Dark"
+description = "Tokyo Night palette with a darker background"
+variant = "dark"
+inherits = "vicinae-dark"
+
+[colors.core]
+accent = "#7aa2f7"
+accent_foreground = "#131420"
+background = "#131420"
+foreground = "#c0caf5"
+secondary_background = "#1d1e2e"
+border = "#414868"
+
+[colors.main_window]
+border = "#414868"
+footer = { background = "colors.core.secondary_background" }
+
+[colors.settings_window]
+border = "#414868"
+
+[colors.accents]
+blue = "#7aa2f7"
+green = "#9ece6a"
+magenta = "#bb9af7"
+orange = "#ff9e64"
+red = "#f7768e"
+yellow = "#e0af68"
+cyan = "#89ddff"
+purple = "#9d7cd8"
+
+[colors.syntax]
+keyword = "#bb9af7"
+control_flow = "#bb9af7"
+function = "#7aa2f7"
+type = "#89ddff"
+string = "#9ece6a"
+number = "#e0af68"
+constant = "#c0caf5"
+attribute = "#ff9e64"
+preprocessor = "#e0af68"
+special = "#89ddff"
+error = "#f7768e"
+comment = "#565f89"
+heading = "#7aa2f7"
+emphasis = "#bb9af7"
+link = "#89ddff"
+link_target = "#7aa2f7"
+inline_code = "#c0caf5"
+marker = "#e0af68"
+
+[colors.shortcut]
+border = "colors.core.border"
+
+[colors.text]
+default = "colors.core.foreground"
+muted = "#545c7e"
+danger = "#f7768e"
+success = "#9ece6a"
+placeholder = "#565f89"
+selection = { background = "#7aa2f7", foreground = "#131420" }
+
+[colors.text.links]
+default = "#89ddff"
+visited = "#bb9af7"
+
+[colors.input]
+border = "#414868"
+border_focus = "#7aa2f7"
+border_error = "#f7768e"
+
+[colors.button.primary]
+background = "#1d1e2e"
+foreground = "#c0caf5"
+hover = { background = "#414868" }
+focus = { outline = "colors.core.accent" }
+
+[colors.list.item.hover]
+foreground = "#c0caf5"
+secondary_foreground = "#a9b1d6"
+
+[colors.list.item.selection]
+background = "#1d1e2e"
+foreground = "#c0caf5"
+secondary_background = "#1d1e2e"
+secondary_foreground = "#a9b1d6"
+
+[colors.grid.item]
+background = "#1d1e2e"
+hover = { outline = "#7aa2f7" }
+selection = { outline = "#7aa2f7" }
+
+[colors.scrollbars]
+background = "#414868"
+
+[colors.loading]
+bar = "#7aa2f7"
+spinner = "#c0caf5"
