@@ -56,10 +56,10 @@ function fish_prompt
         end
     end
 
-    set -l sunset (set_color -o #ff6b35)
-    set -l amber (set_color -o #ffb300)
-    set -l crimson (set_color -o #ff5252)
-    set -l pink (set_color -o #ff4d94)
+    set -l sunset (set_color ff6b35)
+    set -l amber (set_color ffb300)
+    set -l crimson (set_color ff5252)
+    set -l pink (set_color ff4d94)
     set -l normal (set_color --reset)
 
     set -l arrow_color "$sunset"
