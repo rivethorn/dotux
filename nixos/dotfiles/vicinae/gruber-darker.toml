@@ -1,0 +1,107 @@
+# This file demonstrates all available theme configuration options for Vicinae.
+# You don't need to define all of these: only override what you want to customize.
+# Undefined colors will be automatically derived from core colors or inherited from base themes.
+#
+# Check out the full documentation at https://docs.vicinae.com/theming/getting-started
+
+[meta]
+name = "Gruber Darker"
+description = "Gruber Darker palette"
+variant = "dark"                              # "dark" | "light": impacts what icon to show in some circumstances
+inherits = "vicinae-dark"
+
+[colors.core]
+accent = "#ffdd33"
+accent_foreground = "#181818"
+background = "#181818"
+foreground = "#e4e4e4"
+secondary_background = "#282828"
+border = "#453d41"
+
+[colors.main_window]
+border = "#453d41"
+footer = { background = "colors.core.secondary_background" }
+
+[colors.settings_window]
+border = "#453d41"
+
+[colors.accents]
+blue = "#96a6c8"
+green = "#73d936"
+magenta = "#9e95c7"
+orange = "#f43841"
+red = "#f43841"
+yellow = "#ffdd33"
+cyan = "#95a99f"
+purple = "#9e95c7"
+
+# Optional syntax colors; omitted values derive from the theme's accents.
+[colors.syntax]
+keyword = "#ffdd33"
+control_flow = "#f43841"
+function = "#96a6c8"
+type = "#95a99f"
+string = "#73d936"
+number = "#ffdd33"
+constant = "#e4e4e4"
+attribute = "#96a6c8"
+preprocessor = "#9e95c7"
+special = "#95a99f"
+error = "#f43841"
+comment = "#453d41"
+heading = "#ffdd33"
+emphasis = "#9e95c7"
+link = "#96a6c8"
+link_target = "#95a99f"
+inline_code = "#e4e4e4"
+marker = "#ffdd33"
+
+# For now, shortcuts cannot have their own dedicated background
+[colors.shortcut]
+border = "colors.core.border"
+
+[colors.text]
+default = "colors.core.foreground"
+muted = "#95a99f"
+danger = "#f43841"
+success = "#73d936"
+placeholder = "#453d41"
+selection = { background = "#ffdd33", foreground = "#181818" }
+
+[colors.text.links]
+default = "#96a6c8"
+visited = "#9e95c7"
+
+[colors.input]
+border = "#453d41"
+border_focus = "#ffdd33"
+border_error = "#f43841"
+
+[colors.button.primary]
+background = "#282828"
+foreground = "#e4e4e4"
+hover = { background = "#453d41" }
+focus = { outline = "colors.core.accent" }
+
+[colors.list.item.hover]
+foreground = "#e4e4e4"
+secondary_foreground = "#95a99f"
+
+[colors.list.item.selection]
+background = "#282828"
+foreground = "#e4e4e4"
+secondary_background = "#282828"
+secondary_foreground = "#95a99f"
+
+[colors.grid.item]
+background = "#282828"
+hover = { outline = "#ffdd33" }
+selection = { outline = "#ffdd33" }
+
+[colors.scrollbars]
+background = "#453d41"
+
+[colors.loading]
+bar = "#ffdd33"
+spinner = "#e4e4e4"
+

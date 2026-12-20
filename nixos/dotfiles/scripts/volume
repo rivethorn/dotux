@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+NOTIFY_ID=1001
+ACTION="${1:-}"
+
+case "$ACTION" in
+  up)
+    wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
+    ;;
+  down)
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+    ;;
+  mute)
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+    ;;
+  mic|mic-mute)
+    NOTIFY_ID=1003
+    wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+    ;;
+  *)
+    echo "usage: volume {up|down|mute|mic}" >&2
+    exit 1
+    ;;
+esac
+
+if [[ "$ACTION" == "mic" || "$ACTION" == "mic-mute" ]]; then
+  info="$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@)"
+  if echo "$info" | grep -qi MUTED; then
+    notify-send -r "$NOTIFY_ID" -t 1500 -i audio-input-microphone-muted "Microphone" "Muted"
+  else
+    notify-send -r "$NOTIFY_ID" -t 1500 -i audio-input-microphone "Microphone" "Unmuted"
+  fi
+else
+  info="$(wpctl get-volume @DEFAULT_AUDIO_SINK@)"
+  vol="$(echo "$info" | awk '{print $2}')"
+  pct="$(awk -v v="$vol" 'BEGIN{printf "%d", v*100+0.5}')"
+  if echo "$info" | grep -qi MUTED; then
+    notify-send -r "$NOTIFY_ID" -t 1500 -h int:value:0 -i audio-volume-muted "Volume" "Muted"
+  else
+    if (( pct >= 67 )); then icon="audio-volume-high"
+    elif (( pct >= 34 )); then icon="audio-volume-medium"
+    else icon="audio-volume-low"
+    fi
+    notify-send -r "$NOTIFY_ID" -t 1500 -h int:value:"$pct" -i "$icon" "Volume" "${pct}%"
+  fi
+fi

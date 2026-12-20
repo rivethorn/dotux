@@ -1,0 +1,177 @@
+@define-color foreground #c0caf5;
+@define-color background #0d0c15;
+@define-color muted #414868;
+@define-color surface #15161e;
+@define-color red #f7768e;
+@define-color green #9ece6a;
+@define-color yellow #e0af68;
+@define-color blue #7aa2f7;
+@define-color magenta #bb9af7;
+@define-color cyan #7dcfff;
+
+* {
+  /* background-color: @background; */
+  /* color: @foreground; */
+
+  /* border: none; */
+  /* border-radius: 0; */
+  /* min-height: 0; */
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: 800;
+  font-size: 12px;
+}
+
+window#waybar {
+  background-color: transparent;
+  color: @foreground;
+  border-radius: 8px;
+}
+
+window#waybar > box {
+  background-color: @background;
+  border: 1px solid @muted;
+  border-radius: 8px;
+  background-clip: padding-box;
+}
+
+.modules-left {
+  margin-left: 8px;
+}
+
+.modules-right {
+  margin-right: 8px;
+}
+
+#workspaces button {
+  all: initial;
+  padding: 0 6px;
+  margin: 0 1.5px;
+  min-width: 9px;
+  color: @foreground;
+  border-radius: 5px;
+}
+
+#workspaces button:hover {
+  background-color: @surface;
+}
+
+#workspaces button.active {
+  color: @background;
+  background-color: @yellow;
+  font-weight: 700;
+}
+
+#workspaces button.empty {
+  opacity: 0.45;
+}
+
+#workspaces button.empty.active {
+  opacity: 1;
+}
+
+#custom-separator {
+  color: @magenta;
+  opacity: 0.7;
+}
+
+#clock {
+  color: @yellow;
+  margin-left: 8.75px;
+}
+
+#custom-mediaplayer {
+  color: @cyan;
+}
+
+#network {
+  color: @green;
+}
+
+#pulseaudio {
+  color: @yellow;
+}
+
+#cpu {
+  color: @blue;
+}
+
+#memory {
+  color: @magenta;
+}
+
+#battery {
+  color: @cyan;
+}
+
+#battery.warning {
+  color: @yellow;
+}
+
+#battery.critical {
+  color: @red;
+}
+
+#cpu,
+#battery,
+#pulseaudio,
+#custom-omarchy,
+#custom-update {
+  min-width: 12px;
+  /* margin: 0 7.5px; */
+}
+
+#tray {
+  /* margin-right: 16px; */
+}
+
+#bluetooth {
+  /* margin-right: 17px; */
+}
+
+#network {
+  /* margin-right: 13px; */
+}
+
+#custom-expand-icon {
+  margin-right: 18px;
+}
+
+tooltip {
+  padding: 2px;
+}
+
+#custom-update {
+  font-size: 10px;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+#custom-screenrecording-indicator,
+#custom-idle-indicator,
+#custom-notification-silencing-indicator {
+  min-width: 12px;
+  margin-left: 5px;
+  margin-right: 0;
+  font-size: 10px;
+  padding-bottom: 1px;
+}
+
+#custom-screenrecording-indicator.active {
+  color: @red;
+}
+
+#custom-idle-indicator.active,
+#custom-notification-silencing-indicator.active {
+  color: @red;
+}
+
+#custom-voxtype {
+  min-width: 12px;
+  margin: 0 0 0 7.5px;
+}
+
+#custom-voxtype.recording {
+  color: @red;
+}

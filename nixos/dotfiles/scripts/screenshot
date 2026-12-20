@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! geometry="$(slurp)"; then
+	exit 0
+fi
+
+[[ -n "$geometry" ]] || exit 0
+
+picture_dir="${XDG_PICTURES_DIR:-$HOME/pictures}"
+mkdir -p "$picture_dir"
+
+file="$picture_dir/$(date +%Y%m%d_%Hh%Mm%Ss)_grim.png"
+grim -g "$geometry" "$file"
+wl-copy --type image/png < "$file"
+notify-send "Screenshot saved" "$file"
