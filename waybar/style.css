@@ -1,13 +1,13 @@
-@define-color foreground #e6d5c2;
-@define-color background #171311;
-@define-color muted #5a504c;
-@define-color surface #201b19;
-@define-color red #d1766e;
-@define-color green #99af6b;
-@define-color yellow #fcba81;
-@define-color blue #58bdff;
-@define-color magenta #9480ba;
-@define-color cyan #4e89a2;
+@define-color foreground #f4e8d9;
+@define-color background #0d0a09;
+@define-color muted #5a4038;
+@define-color surface #17100f;
+@define-color red #ff5252;
+@define-color green #e8b84c;
+@define-color yellow #ffb300;
+@define-color blue #ff4d94;
+@define-color magenta #e08cff;
+@define-color cyan #ff9aa2;
 
 * {
   /* background-color: @background; */

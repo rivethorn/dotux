@@ -9,8 +9,8 @@ hl.config({
 		allow_tearing = true,
 
 		col = {
-			active_border = "rgba(ea9875ee)",
-			inactive_border = "rgba(362f2cbb)",
+			active_border = "rgba(ff6b35ee)",   -- neon sunset orange
+			inactive_border = "rgba(2a1b18bb)",  -- warm near-black
 		},
 	},
 

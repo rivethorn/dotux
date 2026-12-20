@@ -7,9 +7,9 @@ border-size=2
 max-icon-size=32
 font=CaskaydiaCove Nerd Font 14px
 
-text-color=#e6d5c2
-border-color=#5a504c
-background-color=#171311
+text-color=#f4e8d9
+border-color=#ff6b35
+background-color=#0d0a09
 
 [urgency=critical]
 default-timeout=0

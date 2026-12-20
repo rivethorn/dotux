@@ -1,0 +1,102 @@
+# Neon Sunset theme for Vicinae.
+# 80s cyberpunk with warm neon tones: sunset orange, neon pink, amber, warm red, orchid.
+# No deep blues or purples.
+
+[meta]
+name = "Neon Sunset"
+description = "Warm 80s cyberpunk palette"
+variant = "dark"
+inherits = "vicinae-dark"
+
+[colors.core]
+accent = "#ff6b35"
+accent_foreground = "#0d0a09"
+background = "#0d0a09"
+foreground = "#f4e8d9"
+secondary_background = "#17100f"
+border = "#2a1b18"
+
+[colors.main_window]
+border = "#2a1b18"
+footer = { background = "colors.core.secondary_background" }
+
+[colors.settings_window]
+border = "#2a1b18"
+
+[colors.accents]
+blue = "#ff4d94"
+green = "#e8b84c"
+magenta = "#e08cff"
+orange = "#ff6b35"
+red = "#ff5252"
+yellow = "#ffb300"
+cyan = "#ff9aa2"
+purple = "#e08cff"
+
+[colors.syntax]
+keyword = "#ff5252"
+control_flow = "#ff5252"
+function = "#ff4d94"
+type = "#e08cff"
+string = "#ffb300"
+number = "#f0c864"
+constant = "#f4e8d9"
+attribute = "#ff6b35"
+preprocessor = "#ffb300"
+special = "#ff9aa2"
+error = "#ff5252"
+comment = "#8c6e64"
+heading = "#ff6b35"
+emphasis = "#e08cff"
+link = "#ff9aa2"
+link_target = "#ff6b35"
+inline_code = "#f4e8d9"
+marker = "#ffb300"
+
+[colors.shortcut]
+border = "colors.core.border"
+
+[colors.text]
+default = "colors.core.foreground"
+muted = "#b8a090"
+danger = "#ff5252"
+success = "#e8b84c"
+placeholder = "#8c6e64"
+selection = { background = "#ff6b35", foreground = "#0d0a09" }
+
+[colors.text.links]
+default = "#ff9aa2"
+visited = "#e08cff"
+
+[colors.input]
+border = "#2a1b18"
+border_focus = "#ff6b35"
+border_error = "#ff5252"
+
+[colors.button.primary]
+background = "#17100f"
+foreground = "#f4e8d9"
+hover = { background = "#2a1b18" }
+focus = { outline = "colors.core.accent" }
+
+[colors.list.item.hover]
+foreground = "#f4e8d9"
+secondary_foreground = "#b8a090"
+
+[colors.list.item.selection]
+background = "#17100f"
+foreground = "#f4e8d9"
+secondary_background = "#17100f"
+secondary_foreground = "#b8a090"
+
+[colors.grid.item]
+background = "#17100f"
+hover = { outline = "#ff6b35" }
+selection = { outline = "#ff6b35" }
+
+[colors.scrollbars]
+background = "#2a1b18"
+
+[colors.loading]
+bar = "#ff6b35"
+spinner = "#f4e8d9"
