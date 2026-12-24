@@ -5,11 +5,11 @@ outer-margin=20
 padding=10,15
 border-size=2
 max-icon-size=32
-font=JetBrainsMono Nerd Font 14px
+font=Ioskeley Mono Term 14px
 
-text-color=#e6d5c2
-border-color=#5a504c
-background-color=#171311
+text-color=#d0d0d0
+border-color=#505050
+background-color=#101010
 
 [urgency=critical]
 default-timeout=0

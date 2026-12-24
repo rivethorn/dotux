@@ -15,7 +15,7 @@ return {
     "tribela/transparent.nvim",
     event = "VimEnter",
     config = true,
-    enabled = false,
+    enabled = true,
   },
 
   "tpope/vim-commentary",

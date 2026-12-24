@@ -1,0 +1,105 @@
+# Bark colorscheme theme for Vicinae.
+# Derived from the bark colorscheme in nvim/colors/bark.vim.
+# You don't need to define all of these: only override what you want to customize.
+# Undefined colors will be automatically derived from core colors or inherited from base themes.
+
+[meta]
+name = "Bark"
+description = "Bark palette"
+variant = "dark"                              # "dark" | "light": impacts what icon to show in some circumstances
+inherits = "vicinae-dark"
+
+[colors.core]
+accent = "#f7ca88"
+accent_foreground = "#101010"
+background = "#101010"
+foreground = "#d0d0d0"
+secondary_background = "#202020"
+border = "#505050"
+
+[colors.main_window]
+border = "#505050"
+footer = { background = "colors.core.secondary_background" }
+
+[colors.settings_window]
+border = "#505050"
+
+[colors.accents]
+blue = "#7cafc2"
+green = "#a1b56c"
+magenta = "#ba8baf"
+orange = "#dc9656"
+red = "#ab4642"
+yellow = "#f7ca88"
+cyan = "#86c1b9"
+purple = "#ba8baf"
+
+# Optional syntax colors; omitted values derive from the theme's accents.
+[colors.syntax]
+keyword = "#ba8baf"
+control_flow = "#ab4642"
+function = "#7cafc2"
+type = "#f7ca88"
+string = "#a1b56c"
+number = "#dc9656"
+constant = "#d0d0d0"
+attribute = "#7cafc2"
+preprocessor = "#f7ca88"
+special = "#86c1b9"
+error = "#ab4642"
+comment = "#505050"
+heading = "#dc9656"
+emphasis = "#ba8baf"
+link = "#86c1b9"
+link_target = "#7cafc2"
+inline_code = "#d0d0d0"
+marker = "#f7ca88"
+
+# For now, shortcuts cannot have their own dedicated background
+[colors.shortcut]
+border = "colors.core.border"
+
+[colors.text]
+default = "colors.core.foreground"
+muted = "#b0b0b0"
+danger = "#ab4642"
+success = "#a1b56c"
+placeholder = "#505050"
+selection = { background = "#f7ca88", foreground = "#101010" }
+
+[colors.text.links]
+default = "#86c1b9"
+visited = "#ba8baf"
+
+[colors.input]
+border = "#505050"
+border_focus = "#f7ca88"
+border_error = "#ab4642"
+
+[colors.button.primary]
+background = "#202020"
+foreground = "#d0d0d0"
+hover = { background = "#505050" }
+focus = { outline = "colors.core.accent" }
+
+[colors.list.item.hover]
+foreground = "#d0d0d0"
+secondary_foreground = "#b0b0b0"
+
+[colors.list.item.selection]
+background = "#202020"
+foreground = "#d0d0d0"
+secondary_background = "#202020"
+secondary_foreground = "#b0b0b0"
+
+[colors.grid.item]
+background = "#202020"
+hover = { outline = "#f7ca88" }
+selection = { outline = "#f7ca88" }
+
+[colors.scrollbars]
+background = "#505050"
+
+[colors.loading]
+bar = "#f7ca88"
+spinner = "#d0d0d0"

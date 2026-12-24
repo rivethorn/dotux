@@ -124,6 +124,31 @@ These are not automated on purpose:
   (`sudo snapper -c root create-config /`), then re-run `install.sh`.
 - nvim bootstraps LazyVim on its first launch by itself.
 
+Theming
+-------
+
+The active aesthetic is **Bark** — the bark palette, taken straight from
+`kitty/current-theme.conf`. That file is the single source of truth for
+colors; everything else mirrors it.
+
+- `kitty/current-theme.conf` — terminal theme (included by `kitty.conf`)
+- `nvim/lua/plugins/theme.lua` — LazyVim colorscheme set to `bark`
+- `waybar/style.css`, `mako/config`, `starship.toml`, `fish/functions/fish_prompt.fish` — matching bark colors
+- `fish/conf.d/theme-colors.fish` — fish prompt color variables mirroring `kitty/current-theme.conf`
+- `hypr/sources/aesthetics.lua` — bark magenta active borders
+- `hypr/hyprlock.conf` — rainy neon city wallpaper + bark lock-screen colors
+- `cliamp/config.toml` — set to `bark` (theme file follows kitty)
+- `walls/` — wallpapers; `1920x1080_omarchy_rainy-neon-city-reflections__01-rainy-neon-city-reflections.jpg` is the cyberpunk desktop pick
+
+Font suggestion
+---------------
+
+The font is **Iosevka Term Slab** (Medium Extended in kitty), mirrored in the
+other apps: waybar and mako use the plain family, and hyprlock uses its Bold
+cut. The oversized lock-screen clock keeps its display face, `AlfaSlabOne`.
+
+All previous themes were kept untouched; nothing was deleted.
+
 Notes
 -----
 

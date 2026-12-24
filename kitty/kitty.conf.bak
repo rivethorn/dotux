@@ -3,9 +3,10 @@
 # italic_font auto
 # bold_italic_font auto
 enable_audio_bell no
-font_size 14
+font_size 15
 window_padding_width 2
-cursor_trail 1
+cursor_trail 3
+cursor_blink_interval 0
 confirm_os_window_close 0
 # disable_ligatures never
 # hide_window_decorations titlebar-only
@@ -19,20 +20,20 @@ tab_bar_style powerline
 # include gruvbox-mat-hard.conf
 # include colors.conf
 # include compline.conf
-include cendre.conf
+# include bark.conf
 # include gruber.conf
 
 # term xterm-256color
 # background_opacity 1
 # background_blur 40
-modify_font cell_height 1px
+# modify_font cell_height 1px
 # modify_font cell_width 1px
 
 
 
 # BEGIN_KITTY_THEME
-# Gruvbox Dark Hard
-# include current-theme.conf
+# Bark
+include current-theme.conf
 # END_KITTY_THEME
 # include themes/code-2026.conf
 # include guttenbergovitz.conf
@@ -40,8 +41,8 @@ modify_font cell_height 1px
 force_ltr yes
 
 # BEGIN_KITTY_FONTS
-font_family      family='Hasklug Nerd Font Mono' style=Medium
-bold_font        family='Hasklug Nerd Font Mono' style=Bold
-italic_font      family='Hasklug Nerd Font Mono' style='Medium Italic'
-bold_italic_font family='Hasklug Nerd Font Mono' style='Bold Italic'
+font_family      family='OpenMono Nerd' style=Medium
+bold_font        family='OpenMono Nerd' style=Bold
+italic_font      family='OpenMono Nerd' style='Medium Italic'
+bold_italic_font family='OpenMono Nerd' style='Bold Italic'
 # END_KITTY_FONTS

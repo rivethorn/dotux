@@ -56,14 +56,13 @@ function fish_prompt
         end
     end
 
-    set -l cyan (set_color -o cyan)
-    set -l yellow (set_color -o yellow)
-    set -l red (set_color -o red)
-    set -l green (set_color -o green)
-    set -l blue (set_color -o blue)
+    set -l blue (set_color $theme_blue)
+    set -l yellow (set_color $theme_yellow)
+    set -l red (set_color $theme_red)
+    set -l magenta (set_color $theme_magenta)
     set -l normal (set_color --reset)
 
-    set -l arrow_color "$green"
+    set -l arrow_color "$blue"
     if test $__last_command_exit_status != 0
         set arrow_color "$red"
     end
@@ -73,11 +72,11 @@ function fish_prompt
         set arrow "$arrow_color# "
     end
 
-    set -l cwd $cyan(prompt_pwd | path basename)
+    set -l cwd $blue(prompt_pwd | path basename)
 
     set -l repo_info
     if set -l repo_type (_repo_type)
-        set -l repo_branch $red(_repo_branch_name $repo_type)
+        set -l repo_branch $magenta(_repo_branch_name $repo_type)
         set repo_info "$blue $repo_type:($repo_branch$blue)"
 
         if _is_repo_dirty $repo_type

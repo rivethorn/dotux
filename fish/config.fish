@@ -94,3 +94,4 @@ set --export PATH $BUN_INSTALL/bin $PATH
 
 # local tools (opencode etc.)
 fish_add_path ~/.opencode/bin
+fish_add_path ~/.blood/bin

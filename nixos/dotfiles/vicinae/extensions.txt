@@ -1,0 +1,17 @@
+# Vicinae extensions installed on the reference machine.
+# There is no CLI/API to install these, so install.sh only checks this list
+# against ~/.local/share/vicinae/extensions and reminds you what to
+# reinstall from the in-app store after a fresh setup.
+store.vicinae.awww-switcher
+store.vicinae.bluetooth
+store.vicinae.color-picker
+store.vicinae.fuzzy-files
+store.vicinae.github
+store.vicinae.player-pilot
+store.vicinae.power-profile
+store.vicinae.process-manager
+store.vicinae.pulseaudio
+store.vicinae.systemd
+store.vicinae.vscode-recents
+store.vicinae.wifi-commander
+store.vicinae.zoxide-recent-directories

@@ -9,8 +9,8 @@ hl.config({
 		allow_tearing = true,
 
 		col = {
-			active_border = "rgba(ea9875ee)",
-			inactive_border = "rgba(362f2cbb)",
+			active_border = "rgba(ba8bafee)",   -- bark magenta
+			inactive_border = "rgba(505050bb)",  -- bark border
 		},
 	},
 
@@ -23,9 +23,9 @@ hl.config({
 	},
 
 	decoration = {
-		dim_inactive = true,
+		dim_inactive = false,
 		dim_strength = 0.2,
-		-- active_opacity = 0.95,
+		active_opacity = 0.90,
         inactive_opacity = 0.85,
         blur = {
 			-- enabled = false,
@@ -55,10 +55,10 @@ hl.curve("easeOut", { type = "bezier", points = { {0.25, 0.1}, {0.25, 1} } })
 -- Animation Rules (speed = deciseconds, 100ms each; default bezier = no bounce)
 --------------------------------------------------------------------------------
 hl.animation({ leaf = "windows", enabled = true, speed = 1, bezier = "default", style = "slide" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 2, bezier = "default" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1, bezier = "default" })
 hl.animation({ leaf = "windowsIn", enabled = true, speed = 1, bezier = "default" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 2, bezier = "default", style = "slide" })
-hl.animation({ leaf = "border", enabled = true, speed = 2, bezier = "default" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 1, bezier = "default", style = "slide" })
+hl.animation({ leaf = "border", enabled = true, speed = 1, bezier = "default" })
 hl.animation({ leaf = "fade", enabled = true, speed = 1, bezier = "default" })
 hl.animation({ leaf = "fadeDim", enabled = true, speed = 1, bezier = "default" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "default" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 1, bezier = "default" })

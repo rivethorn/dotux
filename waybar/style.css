@@ -1,13 +1,13 @@
-@define-color foreground #e6d5c2;
-@define-color background #171311;
-@define-color muted #5a504c;
-@define-color surface #201b19;
-@define-color red #d1766e;
-@define-color green #99af6b;
-@define-color yellow #fcba81;
-@define-color blue #58bdff;
-@define-color magenta #9480ba;
-@define-color cyan #4e89a2;
+@define-color foreground #d0d0d0;
+@define-color background #101010;
+@define-color muted #505050;
+@define-color surface #202020;
+@define-color red #ab4642;
+@define-color green #a1b56c;
+@define-color yellow #f7ca88;
+@define-color blue #7cafc2;
+@define-color magenta #ba8baf;
+@define-color cyan #86c1b9;
 
 * {
   /* background-color: @background; */
@@ -16,8 +16,8 @@
   /* border: none; */
   /* border-radius: 0; */
   /* min-height: 0; */
-  font-family: "JetBrainsMono Nerd Font";
-  font-weight: 700;
+  font-family: "Ioskeley Mono Term";
+  font-weight: 800;
   font-size: 12px;
 }
 
