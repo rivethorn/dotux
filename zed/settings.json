@@ -3,7 +3,7 @@
     "theme": {
         "mode": "system",
         "light": "Gruvbox Light",
-        "dark": "Tokyo Night Dark"
+        "dark": "Bark"
     },
     "ui_font_size": 15,
     "buffer_font_family": "JetBrainsMono Nerd Font",

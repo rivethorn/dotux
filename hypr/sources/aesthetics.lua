@@ -23,9 +23,9 @@ hl.config({
 	},
 
 	decoration = {
-		dim_inactive = true,
+		dim_inactive = false,
 		dim_strength = 0.2,
-		-- active_opacity = 0.95,
+		active_opacity = 0.90,
         inactive_opacity = 0.85,
         blur = {
 			-- enabled = false,
